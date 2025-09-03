@@ -28,7 +28,7 @@ public class MainActivity extends AppCompatActivity {
         vm.getMutableMensaje().observe(this, new Observer<String>() {
             @Override
             public void onChanged(String s) {
-                binding.etLibro.setText(s);
+                binding.tvMensaje.setText(s);
             }
         });
 
@@ -40,5 +40,7 @@ public class MainActivity extends AppCompatActivity {
                 vm.buscarLibro(titulo);
             }
         });
+
+
     }
 }

@@ -31,6 +31,12 @@ public class LibroActivity extends AppCompatActivity {
             public void onChanged(Libro libro) {
                 //pasar los atributos a la vista
                 bindingLibro.tvTitulo.setText(libro.getTitulo());
+                bindingLibro.tvEtiqueta.setText(libro.getEtiqueta());
+                bindingLibro.tvAutor.setText(libro.getAutor());
+                bindingLibro.tvAnio.setText(String.valueOf(libro.getAnio()));
+                bindingLibro.tvPaginas.setText(String.valueOf(libro.getPaginas()));
+                bindingLibro.tvDescripcion.setText(libro.getDescripcion());
+                bindingLibro.tvEditorialISBN.setText("Editorial: " + libro.getEditorial() + "   -   ISBN: " + libro.getISNB() + ".");
             }
         });
 

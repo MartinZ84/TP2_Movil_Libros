@@ -28,6 +28,7 @@ public class MainActivityViewModel extends AndroidViewModel {
     }
 
     public void buscarLibro(String titulo){
+        boolean encontrado = false;
         for (Libro libro : listaLibros)
         {
             if (libro.getTitulo().equalsIgnoreCase(titulo))  {
@@ -36,9 +37,14 @@ public class MainActivityViewModel extends AndroidViewModel {
                 intentLibro.putExtra("Libro", libro);
                 intentLibro.setFlags(intentLibro.FLAG_ACTIVITY_NEW_TASK);
                 getApplication().startActivity(intentLibro);
-            } else {
-                mutableMensaje.setValue("No se encontro el libro con el titulo solicitado.");
+                encontrado = true;
+                break; // salimos del loop
             }
+            if (!encontrado) {
+                mutableMensaje.setValue("No se encontró el libro con el título solicitado.");
+            }
+
+
         }
     }
    // public MutableLiveData<Libro> getMutableLibro(){
